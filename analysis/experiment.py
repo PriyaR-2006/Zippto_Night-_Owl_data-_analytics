@@ -75,3 +75,13 @@ for name, v in [("weeks 1-2 effect", early), ("weeks 7-8 effect", late), ("chang
     diff = t.mean() - c.mean()
     se = np.sqrt(t.var(ddof=1) / len(t) + c.var(ddof=1) / len(c))
     print(f"{name}: {diff:.4f}  95% CI [{diff - 1.96 * se:.4f}, {diff + 1.96 * se:.4f}]")
+
+print("\n6. Scenario: night margin per order if everyone behaved like control")
+control_ids = a[a.experiment_group == "control"].customer_id
+k = night[night.customer_id.isin(control_ids)].merge(a[["customer_id", "city"]], on="customer_id")
+scale = len(a) / len(control_ids)
+stores = pd.read_csv("data/stores.csv")
+store_cost = stores[stores.night_enabled].groupby("city").size() * 56 * 2300
+g = k.groupby("city").margin.agg(["sum", "size"]) * scale
+print(((g["sum"] - store_cost) / g["size"]).round(2))
+print("all cities:", round((g["sum"].sum() - store_cost.sum()) / g["size"].sum(), 2))

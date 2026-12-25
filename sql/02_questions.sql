@@ -33,3 +33,17 @@ SELECT period,
        COUNT(*) - COUNT(delivered_minutes) AS missing_delivery_time
 FROM orders_final WHERE since_launch
 GROUP BY period ORDER BY period;
+
+-- Q10: duplicate rows removed (after test orders)
+SELECT (SELECT COUNT(*) FROM no_test) - (SELECT COUNT(*) FROM clean) AS duplicates_removed;
+
+-- Q11: raw rows stamped in UTC
+SELECT COUNT(*) AS utc_rows FROM raw WHERE source_system = 'legacy_pos';
+
+-- Q12: night orders per assigned user since launch
+SELECT e.experiment_group,
+       COUNT(o.order_id) / COUNT(DISTINCT e.customer_id) AS night_orders_per_user
+FROM read_csv('data/experiment_assignment.csv') e
+LEFT JOIN orders_final o
+  ON o.customer_id = e.customer_id AND o.since_launch AND o.period = 'night'
+GROUP BY e.experiment_group;
