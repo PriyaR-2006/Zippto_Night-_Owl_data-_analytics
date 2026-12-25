@@ -11,3 +11,6 @@
 - Margin follows the cost sheet formula and does not deduct refunds.
 - Night store cost is spread over each store-night's orders.
 - `legacy_pos` timestamps are UTC; refund IDs are the order ID plus `-R`.
+
+## Live dashboard
+https://zipptonight-owldata-analytics-jf7jp3ztig9cgrgzdkvmoi.streamlit.app/
