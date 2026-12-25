@@ -14,3 +14,6 @@
 
 ## Live dashboard
 https://zipptonight-owldata-analytics-jf7jp3ztig9cgrgzdkvmoi.streamlit.app/
+
+## Margin build-up and bonus
+Run `python analysis/extras.py` after `run_margin.py`.
