@@ -46,3 +46,23 @@ FROM per_customer;
 -- Q9
 SELECT period, ROUND(100.0 * SUM(refund) / SUM(gmv), 2) AS refund_rate_pct
 FROM orders_final WHERE since_launch GROUP BY period ORDER BY period;
+
+-- M2: margin per order by hour band and city since launch (night includes store cost)
+WITH x AS (
+  SELECT *, CASE WHEN hour(created_at) < 4 THEN '00-04'
+                 WHEN hour(created_at) < 12 THEN '04-12'
+                 WHEN hour(created_at) < 17 THEN '12-17'
+                 WHEN hour(created_at) < 22 THEN '17-22'
+                 ELSE '22-24' END AS hour_band
+  FROM order_margin WHERE since_launch
+),
+b AS (
+  SELECT city, hour_band, COUNT(*) AS orders,
+         SUM(net_revenue - rider_cost - packaging_cost) AS margin
+  FROM x GROUP BY city, hour_band
+),
+s AS (SELECT city, '00-04' AS hour_band, SUM(store_cost) AS store_cost FROM store_nights GROUP BY city)
+SELECT b.hour_band, b.city, b.orders,
+       ROUND((b.margin - COALESCE(s.store_cost, 0)) / b.orders, 2) AS margin_per_order
+FROM b LEFT JOIN s USING (city, hour_band)
+ORDER BY b.hour_band, b.city;

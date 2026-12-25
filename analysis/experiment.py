@@ -65,3 +65,13 @@ w["week"] = (w.created_at - pd.Timestamp("2026-09-28")).dt.days // 7 + 1
 weekly = w.groupby(["week", "experiment_group"]).size().unstack() / n
 weekly["lift_pct"] = 100 * (weekly.free_delivery / weekly.control - 1)
 print(weekly.round(4))
+
+print("\n5. Is the novelty drop significant? Night orders per user, weeks 1-2 vs 7-8")
+week = (night.created_at - pd.Timestamp("2026-09-28")).dt.days // 7 + 1
+early = per_user(night[week <= 2].groupby("customer_id").size())
+late = per_user(night[week >= 7].groupby("customer_id").size())
+for name, v in [("weeks 1-2 effect", early), ("weeks 7-8 effect", late), ("change", late - early)]:
+    t, c = v[free], v[~free]
+    diff = t.mean() - c.mean()
+    se = np.sqrt(t.var(ddof=1) / len(t) + c.var(ddof=1) / len(c))
+    print(f"{name}: {diff:.4f}  95% CI [{diff - 1.96 * se:.4f}, {diff + 1.96 * se:.4f}]")
