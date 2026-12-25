@@ -1,4 +1,4 @@
-import pandas as pd
+﻿import pandas as pd
 import plotly.express as px
 import streamlit as st
 
@@ -48,9 +48,9 @@ def summary(data, by):
 
 weekly = summary(df, "week")
 left, right = st.columns(2)
-left.plotly_chart(px.bar(weekly, x="week", y="orders", title="Orders by week"))
+left.plotly_chart(px.bar(weekly, x="week", y="orders", title="Orders by week").update_xaxes(type="category"))
 right.plotly_chart(px.line(weekly, x="week", y="margin_per_order",
-                           title="Margin per order by week", markers=True))
+                           title="Margin per order by week", markers=True).update_xaxes(type="category").update_yaxes(rangemode="tozero"))
 
 st.subheader("Margin per order by hour band and city (₹)")
 st.dataframe(df.pivot_table(index="hour_band", columns="city",
@@ -64,3 +64,4 @@ store = st.selectbox("Pick a store", sorted(in_city.store_id.unique()))
 cols = ["order_id", "created_at", "hour_band", "experiment_group", "gmv", "margin", "on_time"]
 st.dataframe(in_city[in_city.store_id == store][cols].head(1000), hide_index=True)
 st.caption("Showing up to 1,000 orders.")
+
