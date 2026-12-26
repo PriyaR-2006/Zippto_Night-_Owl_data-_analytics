@@ -30,3 +30,7 @@ An AI assistant (Claude) planned the steps and wrote the cleaning SQL, question 
 - Confirmed that none of the 10,005 refund IDs match a delivery directly, and all match after removing `-R`.
 - Compared one order recorded by both systems and saw the 5 h 30 m UTC to IST difference.
 - Checked average signup age by experiment group (256.6 vs 253.6 days).
+## Forecast (bonus, written by AI)
+- AI added a 4-week night demand forecast: the last 14 days' average, shaped by weekday.
+- It was tested by hiding the last two weeks: 2.8% error, against 3.9% for repeating the last week.
+- Limit: it assumes no trend, so all four forecast weeks are identical.
