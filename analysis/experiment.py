@@ -85,3 +85,23 @@ store_cost = stores[stores.night_enabled].groupby("city").size() * 56 * 2300
 g = k.groupby("city").margin.agg(["sum", "size"]) * scale
 print(((g["sum"] - store_cost) / g["size"]).round(2))
 print("all cities:", round((g["sum"].sum() - store_cost.sum()) / g["size"].sum(), 2))
+
+print("\n7. Signup-age balance, and effects adjusted for it")
+age = (pd.Timestamp("2026-09-28") - pd.to_datetime(a.signup_date)).dt.days.to_numpy(float)
+smd = (age[free].mean() - age[~free].mean()) / age.std()
+print(f"signup age days: free {age[free].mean():.1f}, control {age[~free].mean():.1f}, "
+      f"p = {stats.ttest_ind(age[free], age[~free], equal_var=False).pvalue:.4f}, std diff = {smd:.3f}")
+
+# Regression adjustment for signup age, pre-launch orders and city
+cov = np.column_stack([age, metrics["pre_launch_orders"],
+                       pd.get_dummies(a.city, drop_first=True).to_numpy(float)])
+cov = cov - cov.mean(axis=0)
+X = np.column_stack([np.ones(len(a)), free, cov, cov * free[:, None]])
+inv = np.linalg.inv(X.T @ X)
+for name in ["night_conversion", "night_orders", "all_orders", "night_margin", "all_margin"]:
+    y = metrics[name]
+    b = inv @ X.T @ y
+    e = y - X @ b
+    V = inv @ (X.T * e**2) @ X @ inv          # robust standard errors
+    se = np.sqrt(V[1, 1])
+    print(f"{name}: {b[1]:.4f}  95% CI [{b[1] - 1.96 * se:.4f}, {b[1] + 1.96 * se:.4f}]")
