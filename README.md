@@ -85,3 +85,6 @@ python -m streamlit run app.py
 ## AI use
 
 An AI assistant (Claude) wrote the code and drafted the report. Details of what was checked, and where the AI was wrong, are in [AI_LOG.md](AI_LOG.md).
+
+## Ask the data
+Open the **Ask the data** page in the dashboard sidebar. It is rule-based, not an AI model.

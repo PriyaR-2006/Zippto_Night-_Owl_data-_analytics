@@ -43,3 +43,6 @@ An AI assistant (Claude) planned the steps and wrote the cleaning SQL, question 
 - **Intention to treat:** the experiment compares all assigned users, counting zero for those without orders.
 - **Imbalance control:** regression adjustment for signup age, pre-launch orders and city, with robust standard errors.
 - **Forecast validation:** backtested on a two-week holdout against a repeat-last-week baseline.
+
+## Ask the data page (bonus, written by AI)
+A rule-based question box that matches keywords and computes from the cleaned orders. It uses no AI model and refuses questions it cannot map.
