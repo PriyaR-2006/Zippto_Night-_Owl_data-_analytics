@@ -34,3 +34,4 @@ An AI assistant (Claude) planned the steps and wrote the cleaning SQL, question 
 - AI added a 4-week night demand forecast: the last 14 days' average, shaped by weekday.
 - It was tested by hiding the last two weeks: 2.8% error, against 3.9% for repeating the last week.
 - Limit: it assumes no trend, so all four forecast weeks are identical.
+- I ran the forecast script and confirmed the 4-week total of 14,210.
