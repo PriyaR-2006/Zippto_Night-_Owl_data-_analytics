@@ -1,4 +1,4 @@
-# AI log: Zippto Night Owl
+﻿# AI log: Zippto Night Owl
 
 ## Where AI helped
 An AI assistant (Claude) planned the steps and wrote the cleaning SQL, question and margin queries, experiment analysis, dashboard code, report and CFO memo. It also drafted this log.
@@ -36,7 +36,10 @@ An AI assistant (Claude) planned the steps and wrote the cleaning SQL, question 
 - Limit: it assumes no trend, so all four forecast weeks are identical.
 - I ran the forecast script and confirmed the 4-week total of 14,210.
 
-## Problems I hit and how they were fixed (with AI help)
-- Git started adding my virtual environment folder. I shared the warnings, and we excluded it with `.gitignore`.
-- Updated scripts had not replaced the old ones, and `experiment.py` was in the wrong folder. Searching the files showed they were outdated, and the missing code was added from the terminal.
-- `forecast.py` did not download, so I created it from the terminal and ran it.
+## Key technical decisions (implemented with AI)
+- **Time before deduplication:** UTC rows are converted to IST first, so whichever copy is kept has the correct hour.
+- **Safe refund join:** the `-R` suffix is removed and refunds are summed per order before a left join, so deliveries are not multiplied or dropped.
+- **Store cost:** a store x night calendar includes any empty nights; in the dashboard a window function splits each night's cost across its orders.
+- **Intention to treat:** the experiment compares all assigned users, counting zero for those without orders.
+- **Imbalance control:** regression adjustment for signup age, pre-launch orders and city, with robust standard errors.
+- **Forecast validation:** backtested on a two-week holdout against a repeat-last-week baseline.
