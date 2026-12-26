@@ -35,6 +35,7 @@ Analysis of Zippto's midnight-to-4 AM delivery, launched in 4 cities with a rand
 | `my_checks.py` | Checks on refund IDs, UTC conversion and signup age |
 | `export_data.py` | Builds the dashboard data file |
 | `app.py` | Streamlit dashboard |
+| `pages/Ask_the_data.py` | Rule-based question page |
 | `app_data/orders.parquet` | Cleaned delivered orders used by the dashboard |
 
 ## How to reproduce
