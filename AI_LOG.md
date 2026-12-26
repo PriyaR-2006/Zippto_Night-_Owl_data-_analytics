@@ -35,3 +35,8 @@ An AI assistant (Claude) planned the steps and wrote the cleaning SQL, question 
 - It was tested by hiding the last two weeks: 2.8% error, against 3.9% for repeating the last week.
 - Limit: it assumes no trend, so all four forecast weeks are identical.
 - I ran the forecast script and confirmed the 4-week total of 14,210.
+
+## Problems I hit and how they were fixed (with AI help)
+- Git started adding my virtual environment folder. I shared the warnings, and we excluded it with `.gitignore`.
+- Updated scripts had not replaced the old ones, and `experiment.py` was in the wrong folder. Searching the files showed they were outdated, and the missing code was added from the terminal.
+- `forecast.py` did not download, so I created it from the terminal and ran it.
